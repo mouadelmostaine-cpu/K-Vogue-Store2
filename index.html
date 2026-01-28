@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-VOGUE | Luxury Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="top-nav">
+        <div class="social">
+            <a href="https://www.facebook.com/share/1AFCST7MGR/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/hawk.5058136?igsh=MWNsYm1xZHBnYWUzZQ==" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="logo">K-VOGUE</div>
+    </div>
+
+    <div class="search-area">
+        <button class="lang-btn" onclick="toggleLang()" id="langBtn">English</button>
+        <input type="text" id="searchInput" placeholder="ابحث عن منتج..." onkeyup="runSearch()">
+    </div>
+
+    <div class="cat-bar" id="catBar">
+        <div class="cat-item active" onclick="filterData('all', this)" id="cat_all">الكل</div>
+        <div class="cat-item" onclick="filterData('clothes', this)" id="cat_clothes">ملابس</div>
+        <div class="cat-item" onclick="filterData('shoes', this)" id="cat_shoes">أحذية</div>
+        <div class="cat-item" onclick="filterData('bags', this)" id="cat_bags">حقائب</div>
+        <div class="cat-item" onclick="filterData('jewelry', this)" id="cat_jewelry">مجوهرات</div>
+        <div class="cat-item" onclick="filterData('acc', this)" id="cat_acc">إكسسوارات</div>
+    </div>
+
+    <div id="mainGrid" class="products-grid"></div>
+
+    <div id="pModal" class="modal">
+        <div class="modal-content">
+            <button onclick="closeModal()" style="position:absolute; top:10px; left:10px; font-size:30px; border:none; background:none; cursor:pointer;">&times;</button>
+            <div class="modal-grid">
+                <img id="mImg" class="main-modal-img" src="">
+                <div>
+                    <h2 id="mTitle"></h2>
+                    <h3 id="mPrice" style="color:var(--gold); margin:10px 0;"></h3>
+                    
+                    <div class="product-desc-box">
+                        <span class="desc-title" id="descTitle">مواصفات المنتج:</span>
+                        <p id="mDesc">خامات عالية الجودة، تصميم كوري عصري، مريح للاستخدام اليومي، جودة تدوم طويلاً.</p>
+                    </div>
+
+                    <p id="colorLabel" style="font-weight:bold; margin-bottom:5px;">اختر اللون:</p>
+                    <div id="colorThumbs" class="thumb-container"></div>
+                    
+                    <button class="btn-black" onclick="addToCart()" id="addBtn" style="margin-top:20px;">إضافة إلى حقيبة التسوق</button>
+                </div>
+            </div>
+            <hr style="margin:30px 0; opacity:0.1;">
+            <h3 id="simH" style="text-align:center; margin-bottom:20px;">منتجات قد تعجبك</h3>
+            <div id="relatedGrid" class="products-grid" style="padding:0;"></div>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content" style="max-width:600px;">
+            <button onclick="closeCart()" style="position:absolute; top:10px; left:10px; font-size:30px; border:none; background:none; cursor:pointer;">&times;</button>
+            <div class="checkout-box">
+                <h2 id="cartH">حقيبة التسوق</h2>
+                <div id="cartList" style="margin:20px 0; border-bottom:1px solid #eee;"></div>
+                <div style="background:#f9f9f9; padding:15px; border-radius:5px;">
+                    <p id="shipTxt">ثمن التوصيل: 30 MAD</p>
+                    <h3><span id="totalTxt">الإجمالي:</span> <span id="totalVal">0</span> MAD</h3>
+                </div>
+                
+                <div style="margin-top:25px;">
+                    <h3 id="formH" style="margin-bottom:15px;">بيانات الشحن</h3>
+                    <input type="text" id="cName" class="form-input" placeholder="الاسم الكامل">
+                    <input type="email" id="cEmail" class="form-input" placeholder="البريد الإلكتروني (Gmail)">
+                    <input type="number" id="cPhone" class="form-input" placeholder="رقم الهاتف">
+                    <input type="text" id="cCity" class="form-input" placeholder="المدينة">
+                    <input type="text" id="cStreet" class="form-input" placeholder="العنوان بالتفصيل">
+                    <button class="btn-black" onclick="submitOrder()" id="orderBtn">تأكيد وإرسال الطلب</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/212772720087" class="float-btn wa-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <div class="float-btn cart-btn" onclick="openCart()">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge" id="cartBadge">0</span>
+    </div>
+    <footer class="luxury-footer">
+    <div class="footer-inner">
+        <div class="footer-features">
+            <div class="feature-item">
+                <i class="fas fa-award"></i>
+                <h4 id="f_guarantee">جودة أصلية 100%</h4>
+                <p id="f_guarantee_p">منتجات مختارة بعناية من أفخم الماركات</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-truck"></i>
+                <h4 id="f_delivery">توصيل سريع</h4>
+                <p id="f_delivery_p">توصيل لكل المدن المغربية بـ 30 درهم فقط</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-shield-alt"></i>
+                <h4 id="f_payment">دفع آمن</h4>
+                <p id="f_payment_p">الدفع نقداً عند استلام طلبيتك</p>
+            </div>
+        </div>
+
+        <hr class="footer-divider">
+
+        <div class="footer-content">
+            <div class="footer-logo-section">
+                <h2 class="footer-logo">K-VOGUE</h2>
+                <p id="footer_about">وجهتكم الأولى للأناقة والفخامة الكورية في المغرب.</p>
+            </div>
+
+            <div class="footer-social-links">
+                <h4 id="f_follow">تابعونا على</h4>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/share/1AFCST7MGR/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/hawk.5058136?igsh=MWNsYm1xZHBnYWUzZQ==" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/212772720087" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 K-VOGUE. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
